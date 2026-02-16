@@ -1,0 +1,55 @@
+<Item name="Plant Sprinkler" identifier="plantsprinkler" category="Equipment" Tags="smallitem,sensor" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="metalcrate" description="" scale="0.5" impactsoundtag="impact_metal_light" isshootable="true" GrabWhenSelected="true">
+  <!-- Things that are already okay -->
+  
+  <Price baseprice="130" minleveldifficulty="5">
+    <Price storeidentifier="merchantoutpost" />
+    <Price storeidentifier="merchantcity" sold="false"/>
+    <Price storeidentifier="merchantresearch" multiplier="1.25" />
+    <Price storeidentifier="merchantmilitary" />
+    <Price storeidentifier="merchantmine" />
+    <Price storeidentifier="merchantengineering" multiplier="0.9" />
+  </Price>
+  <PreferredContainer primary="engcab"/>
+  <PreferredContainer secondary="wreckengcab,abandonedengcab,pirateengcab,outpostengcab,beaconengcab" amount="1" spawnprobability="0.05" />
+  <Upgrade gameversion="0.9.5.0" scale="0.5" />
+  <Deconstruct time="10">
+    <Item identifier="plastic" />
+    <Item identifier="copper" />
+    <Item identifier="silicon" />
+  </Deconstruct>
+  <Fabricate suitablefabricators="fabricator" requiredtime="10">
+    <RequiredSkill identifier="electrical" level="30" />
+    <RequiredItem identifier="fpgacircuit" />
+    <RequiredItem identifier="silicon" />
+  </Fabricate>
+  <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="896,256,64,64" origin="0.5,0.5" />
+  <Sprite texture="Content/Items/Electricity/signalcomp.png" depth="0.8" sourcerect="0,240,48,32" origin="0.5,0.5" />
+  <Body width="40" height="37" density="15" />
+  <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true" canbeselected="true">
+    <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+  </Holdable>
+
+  <Controller canbeselected="true" state="True">
+    <StatusEffect type="Always" target="This">
+      <ParticleEmitter 
+        particle="waterdrop" 
+        particlespersecond="100" 
+        velocitymin="300" 
+        velocitymax="500" 
+        anglemin="0" 
+        anglemax="360" 
+        spread="30"
+        distancemin="0"
+        distancemax="10"
+        copyentityangle="false"
+      />
+    </StatusEffect>
+    <StatusEffect
+      type="Always"
+      target="NearbyItems"
+      range="300"
+    >
+      <Hook name="sprinkle"/>
+    </StatusEffect>
+  </Controller>
+</Item>

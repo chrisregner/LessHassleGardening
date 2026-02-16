@@ -1,0 +1,7 @@
+- tweak spray particles
+- better sprite
+- electronics conversion
+    - power draw
+    - on powered on only
+- planter water level reader (optional)
+- optimize
