@@ -75,6 +75,10 @@ end)
 local hasWallCache = {}
 
 function cachedHasWall(sprinklerItem, planterItem)
+    if (sprinklerItem == nil or planterItem == nil) then
+        return false
+    end
+    
     local cacheid = sprinklerItem.ID .. planterItem.ID
     local cached = hasWallCache[cacheid]
 

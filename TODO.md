@@ -1,6 +1,6 @@
 - [x] tweak spray particles
 - [x] better sprite
-- [ ] set water level to 50% command
+- [x] set water level to 50% command
 - [ ] electronics conversion
     - [ ] power draw
     - [ ] on powered on only
