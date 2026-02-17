@@ -22,9 +22,9 @@
     <RequiredItem identifier="fpgacircuit" />
     <RequiredItem identifier="silicon" />
   </Fabricate>
-  <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="896,256,64,64" origin="0.5,0.5" />
-  <Sprite texture="Content/Items/Electricity/signalcomp.png" depth="0.8" sourcerect="0,240,48,32" origin="0.5,0.5" />
-  <Body width="40" height="37" density="15" />
+  <InventoryIcon texture="sprinkler-inventory.png" sourcerect="0,0,64,64" origin="0.5,0.5" />
+  <Sprite texture="sprinkler.png" depth="0.5" sourcerect="0,0,31,30" origin="0.5,0.5" />
+  <Body width="31" height="30" density="15" />
   <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true" canbeselected="true">
     <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
   </Holdable>
@@ -34,11 +34,11 @@
       <ParticleEmitter 
         particle="waterdrop" 
         particlespersecond="100" 
-        velocitymin="300" 
-        velocitymax="500" 
-        anglemin="0" 
-        anglemax="360" 
-        spread="30"
+        velocitymin="125" 
+        velocitymax="175" 
+        anglemin="-160" 
+        anglemax="30" 
+        spread="100"
         distancemin="0"
         distancemax="10"
         copyentityangle="false"

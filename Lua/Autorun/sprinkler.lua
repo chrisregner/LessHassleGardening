@@ -45,26 +45,26 @@ Hook.Add('sprinkle', 'onSprinkle', function (effect, deltaTime, sprinklerItem, t
         else
             local waterAmount = WATER_PER_SECOND * deltaTime
 
-            debugPrint('Seed count: ' .. 0)
+            -- debugPrint('Seed count: ' .. 0)
             
             for _, seed in ipairs(planter.GrowableSeeds) do
                 if (seed == nil) then
-                    debugPrint('seed is nil')
+                    -- debugPrint('seed is nil')
                 elseif (seed.Decayed) then
-                    debugPrint('seed is decayed')
+                    -- debugPrint('seed is decayed')
                 else
                     -- if (seed.Health > seed.MaxWater * 0.9) then
                     --     debugPrint('will set water to 50% for testing')
                     --     seed.Health = seed.MaxWater * 0.5
                     -- end
 
-                    debugPrint('deltaTime: ' .. deltaTime)
-                    debugPrint('watering seed by:' .. waterAmount)
-                    debugPrint('seed max water: ' .. seed.MaxWater)
+                    -- debugPrint('deltaTime: ' .. deltaTime)
+                    -- debugPrint('watering seed by:' .. waterAmount)
+                    -- debugPrint('seed max water: ' .. seed.MaxWater)
 
-                    debugPrint('old seed health: ' .. seed.Health)
+                    -- debugPrint('old seed health: ' .. seed.Health)
                     seed.Health = math.min(seed.Health + waterAmount, seed.MaxWater)
-                    debugPrint('new seed health: ' .. seed.Health)
+                    -- debugPrint('new seed health: ' .. seed.Health)
                 end
             end
         end
