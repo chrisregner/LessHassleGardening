@@ -1,0 +1,76 @@
+<Override>
+    <Item name="" identifier="smallplanter" category="Misc"
+        Tags="planter,mediumitem,dontsellitems" scale="0.5"
+        isshootable="true">
+        <Sprite texture="Content/Items/Gardening/GrowablePlants_Temp.png"
+            sourcerect="896,384,128,128" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+        <Body width="95" height="106" density="25" />
+        <Price baseprice="120" minleveldifficulty="1">
+            <Price storeidentifier="merchantoutpost" minavailable="1" />
+            <Price storeidentifier="merchantcity" multiplier="1.2" minavailable="1" />
+            <Price storeidentifier="merchantresearch" multiplier="0.9" minavailable="2" />
+            <Price storeidentifier="merchantmilitary" sold="false" multiplier="1.2" />
+            <Price storeidentifier="merchantmine" sold="false" multiplier="0.75" />
+        </Price>
+        <PreferredContainer primary="crewcab" />
+        <PreferredContainer secondary="wreckstoragecab,abandonedstoragecab,piratestoragecab"
+            amount="1" spawnprobability="0.1" />
+        <Holdable
+            selectkey="Select"
+            pickkey="Use"
+            slots="Any,RightHand,LeftHand"
+            msg="ItemMsgDetachWrench"
+            MsgWhenDropped="ItemMsgPickupSelect"
+            PickingTime="5.0"
+            aimpos="85,-10"
+            handle1="0,0"
+            attachable="true"
+            aimable="true"
+            AttachesToFloor="true"
+            DisallowAttachingOverTags="container,planter"
+            DisallowAttachingOverSize="95,120"
+        >
+            <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+        </Holdable>
+
+        <Fabricate suitablefabricators="fabricator" requiredtime="45">
+            <RequiredSkill identifier="mechanical" level="20" />
+            <RequiredItem identifier="steel" />
+            <RequiredItem identifier="steel" />
+            <RequiredItem identifier="plastic" />
+        </Fabricate>
+        <Deconstruct time="30">
+            <Item identifier="steel" mincondition="0.5" />
+            <Item identifier="plastic" mincondition="1" />
+        </Deconstruct>
+        <ItemContainer capacity="1" maxstacksize="1" hideitems="true" drawinventory="false"
+            uilabel="" allowuioverlap="true" allowdraganddrop="false"
+            showcontainedstateindicator="false">
+            <Containable items="seed" />
+        </ItemContainer>
+        <LightComponent range="10.0" lightcolor="255,255,255,0" IsOn="true" castshadows="false"
+            allowingameediting="false">
+            <sprite texture="Content/Items/Gardening/GrowablePlants_Temp.png" depth="0.025"
+                sourcerect="896,512,128,128" origin="0.5,0.5" alpha="1.0" />
+        </LightComponent>
+        <Planter selectkey="Select" canbepicked="true" pickingtime="5.0" msg="ItemMsgPlantSeed">
+            <PlantSlot slot="0" offset="0,32" size="0.25" />
+            <SuitableFertilizer items="fertilizer" />
+            <SuitableSeed items="seed" />
+        </Planter>
+
+        <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver"
+            hudpriority="10">
+            <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center"
+                style="ConnectionPanel" />
+            <requireditem items="screwdriver" type="Equipped" />
+            <output name="water_level_percent" displayname="connection.water_level_percent" />
+        </ConnectionPanel>
+
+        <Controller canbeselected="true" state="True">
+            <StatusEffect type="Always" target="This">
+                <Hook name="outputWaterLevelPercent"/>
+            </StatusEffect>
+        </Controller>
+    </Item>
+</Override>
