@@ -4,4 +4,5 @@
 - [x] electronics conversion
 - [x] planter water level reader (optional)
 - [x] tweak range to satisfy 3 planters
-- optimize
+- [ ] publish
+- [ ] optimize/review code
