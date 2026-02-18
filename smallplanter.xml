@@ -65,12 +65,10 @@
                 style="ConnectionPanel" />
             <requireditem items="screwdriver" type="Equipped" />
             <output name="water_level_percent" displayname="connection.water_level_percent" />
-        </ConnectionPanel>
 
-        <Controller canbeselected="true" state="True">
             <StatusEffect type="Always" target="This">
-                <Hook name="outputWaterLevelPercent"/>
+                <Hook name="outputWaterLevelPercent" />
             </StatusEffect>
-        </Controller>
+        </ConnectionPanel>
     </Item>
 </Override>

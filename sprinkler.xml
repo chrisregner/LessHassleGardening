@@ -1,55 +1,76 @@
-<Item name="Plant Sprinkler" identifier="plantsprinkler" category="Equipment" Tags="smallitem,sensor" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="metalcrate" description="" scale="0.5" impactsoundtag="impact_metal_light" isshootable="true" GrabWhenSelected="true">
+<Item name="Plant Sprinkler" identifier="plantsprinkler" category="Equipment"
+  Tags="smallitem,sensor" maxstacksize="32" maxstacksizecharacterinventory="8"
+  cargocontaineridentifier="metalcrate" description="" scale="0.5"
+  impactsoundtag="impact_metal_light" isshootable="true" GrabWhenSelected="true">
   <!-- Things that are already okay -->
-  
-  <Price baseprice="130" minleveldifficulty="5">
+
+  <Price baseprice="180" minleveldifficulty="5">
     <Price storeidentifier="merchantoutpost" />
-    <Price storeidentifier="merchantcity" sold="false"/>
+    <Price storeidentifier="merchantcity" sold="false" />
     <Price storeidentifier="merchantresearch" multiplier="1.25" />
     <Price storeidentifier="merchantmilitary" />
     <Price storeidentifier="merchantmine" />
     <Price storeidentifier="merchantengineering" multiplier="0.9" />
   </Price>
-  <PreferredContainer primary="engcab"/>
-  <PreferredContainer secondary="wreckengcab,abandonedengcab,pirateengcab,outpostengcab,beaconengcab" amount="1" spawnprobability="0.05" />
+  <PreferredContainer primary="engcab" />
+  <PreferredContainer
+    secondary="wreckengcab,abandonedengcab,pirateengcab,outpostengcab,beaconengcab" amount="1"
+    spawnprobability="0.05" />
   <Upgrade gameversion="0.9.5.0" scale="0.5" />
   <Deconstruct time="10">
     <Item identifier="plastic" />
     <Item identifier="copper" />
     <Item identifier="silicon" />
+    <Item identifier="steel" />
   </Deconstruct>
   <Fabricate suitablefabricators="fabricator" requiredtime="10">
     <RequiredSkill identifier="electrical" level="30" />
     <RequiredItem identifier="fpgacircuit" />
     <RequiredItem identifier="silicon" />
+    <RequiredItem identifier="wateringcan" />
   </Fabricate>
   <InventoryIcon texture="sprinkler-inventory.png" sourcerect="0,0,64,64" origin="0.5,0.5" />
   <Sprite texture="sprinkler.png" depth="0.5" sourcerect="0,0,31,30" origin="0.5,0.5" />
   <Body width="31" height="30" density="15" />
-  <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true" canbeselected="true">
+  <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand"
+    msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="5.0" aimpos="65,-10"
+    handle1="0,0" attachable="true" aimable="true" canbeselected="true">
     <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
   </Holdable>
 
-  <Controller canbeselected="true" state="True">
-    <StatusEffect type="Always" target="This">
-      <ParticleEmitter 
-        particle="waterdrop" 
-        particlespersecond="100" 
-        velocitymin="125" 
-        velocitymax="175" 
-        anglemin="-160" 
-        anglemax="30" 
+  <Powered powerconsumption="30" currpowerconsumption="30" />
+
+  <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver"
+    hudpriority="10">
+    <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center"
+    style="ConnectionPanel" />
+
+    <RequiredItem items="screwdriver" type="Equipped" />
+    <input name="power_in" displayname="connection.powerin" />
+    <input name="toggle" displayname="connection.togglestate" />
+    <input name="set_state" displayname="connection.setstate" />
+  </ConnectionPanel>
+
+  <ItemComponent>
+    <StatusEffect type="OnActive" target="This" conditionalcomparison="and">
+      <Conditional Voltage="gt 0.5" targetself='true' targetitemcomponent="Powered"/>
+      <ParticleEmitter
+        particle="waterdrop"
+        particlespersecond="100"
+        velocitymin="125"
+        velocitymax="175"
+        anglemin="-160"
+        anglemax="30"
         spread="100"
         distancemin="0"
         distancemax="10"
         copyentityangle="false"
       />
     </StatusEffect>
-    <StatusEffect
-      type="Always"
-      target="NearbyItems"
-      range="300"
-    >
-      <Hook name="sprinkle"/>
+
+    <StatusEffect type="OnActive" target="NearbyItems" range="300" conditionalcomparison="and">
+      <Conditional Voltage="gt 0.5" targetself='true' targetitemcomponent="Powered"/>
+      <Hook name="sprinkle" />
     </StatusEffect>
-  </Controller>
+  </ItemComponent>
 </Item>

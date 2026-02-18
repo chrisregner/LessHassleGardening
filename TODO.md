@@ -1,9 +1,7 @@
 - [x] tweak spray particles
 - [x] better sprite
 - [x] set water level to 50% command
-- [ ] electronics conversion
-    - [ ] power draw
-    - [ ] on powered on only
+- [x] electronics conversion
 - [x] planter water level reader (optional)
-- [ ] tweak range to satisfy 3 planters
+- [x] tweak range to satisfy 3 planters
 - optimize

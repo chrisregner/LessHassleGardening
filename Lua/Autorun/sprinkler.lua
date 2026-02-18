@@ -71,7 +71,17 @@ Hook.Add('sprinkle', 'onSprinkle', function (effect, deltaTime, sprinklerItem, t
     end
 end)
 
--- 
+Hook.Add('signalReceived.plantsprinkler', function(signal, connection)
+    local itemComponent = signal.source.GetComponentString('ItemComponent')
+
+    if (connection.Name == 'set_state') then
+        local newIsActive = signal.value ~= '0'
+        itemComponent.IsActive = newIsActive
+    elseif (connection.Name == 'toggle') then
+        itemComponent.IsActive = not signal.source.IsActive
+    end
+end)
+
 local hasWallCache = {}
 
 function cachedHasWall(sprinklerItem, planterItem)
@@ -111,3 +121,40 @@ function cachedHasWall(sprinklerItem, planterItem)
         return hasWall
     end
 end
+
+-- local sprinklerItems = {}
+
+-- if (Game.RoundStarted) then
+--     for _, item in ipairs(Item.ItemList) do
+--         if (item.Name == "Plant Sprinkler") then
+--             debugPrint('Found sprinkler: ' .. item.ID)
+--             table.insert(sprinklerItems, item)
+--         end
+--     end
+-- end
+
+-- local lastPrintTime = os.time()
+-- Hook.Add('think', 'debug_sprinkler', function()
+--     local currentTime = os.time()
+--     if (currentTime - lastPrintTime < 1) then
+--         return
+--     end
+--     -- debugPrint('current time: ' .. currentTime)
+--     lastPrintTime = currentTime
+    
+--     for _, item in ipairs(sprinklerItems) do
+--         debugPrint('id: ' .. item.ID)
+--         local powered = item.GetComponentString('Powered')
+--         local itemComponent = item.GetComponentString('ItemComponent')
+
+--         if (powered ~= nil) then
+--             local voltage = powered.Voltage
+--             debugPrint('voltage: ' .. voltage)
+--         end
+
+--         if (itemComponent ~= nil) then
+--             local isactive = itemComponent.IsActive
+--             debugPrint('isactive: ' .. tostring(isactive))
+--         end
+--     end
+-- end)
