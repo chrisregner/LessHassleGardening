@@ -71,17 +71,6 @@ Hook.Add('sprinkle', 'onSprinkle', function (effect, deltaTime, sprinklerItem, t
     end
 end)
 
-Hook.Add('signalReceived.plantsprinkler', function(signal, connection)
-    local itemComponent = signal.source.GetComponentString('ItemComponent')
-
-    if (connection.Name == 'set_state') then
-        local newIsActive = signal.value ~= '0'
-        itemComponent.IsActive = newIsActive
-    elseif (connection.Name == 'toggle') then
-        itemComponent.IsActive = not signal.source.IsActive
-    end
-end)
-
 local hasWallCache = {}
 
 function cachedHasWall(sprinklerItem, planterItem)
